@@ -22,7 +22,7 @@ Add a `link-lint` gate for commits.
 
 Prefer a `polylith` project layout,
 
-And a `lint` task that uses the `clj-kondo` command line tool to lint the project.
+Add a `code-lint` task that uses the `clj-kondo` command line tool to lint the project.
 Run clj-kondo's import to get linting rules for dependencies.  git commit `.clj-kondo/imports`.
 git ignore `.clj-kondo/.cache`
 
@@ -33,7 +33,7 @@ format clojure source and edn files.
 Install the `outdated` task from hugoduncan/bb-task-lib on github, to report
 or upgrade outdated dependencies.  `bb outdated [--upgrade]`.
 
-Add `lint` and `code-format` gates for commits.
+Add `code-lint` and `code-format` gates for commits.
 
 Most clojure projects are published on [clojars](https://clojars.org/).
 
@@ -41,6 +41,10 @@ Most clojure projects are published on [clojars](https://clojars.org/).
 
 Use `vale`.  Copy the selected vale rules into the project, as vale
 updates the rules with new releases and can thus cause regressions on
-vale updates.  Use the vale task from hugoduncan/bb-task-lib on github.
+vale updates.
 
-Add a `vale` gate for commits.
+Add a `style-lint` task that uses the `vale` command line tool to check
+prose.  Use the vale task from hugoduncan/bb-task-lib on github,
+registered as `style-lint`.  `bb style-lint [path ...]`.
+
+Add a `style-lint` gate for commits.
