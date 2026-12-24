@@ -23,6 +23,9 @@ Add a `code-format` task that uses the `cljfmt` command line tool to
 format clojure source and edn files.
 `bb code-format [check|fix]`.
 
+Install the `outdated` task from hugoduncan/bb-task-lib on github, to report
+or upgrade outdated dependencies.  `bb outdated [--upgrade]`.
+
 Add `lint` and `code-format` gates for commits.
 
 Most clojure projects are published on [clojars](https://clojars.org/).
