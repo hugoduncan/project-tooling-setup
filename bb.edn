@@ -1,0 +1,8 @@
+{:tasks
+ {install-hooks
+  {:doc  "Install the git commit hooks"
+   :task (shell "pre-commit" "install")}
+
+  pre-commit
+  {:doc  "Run the commit hooks on all tracked files"
+   :task (shell "pre-commit" "run" "--all-files")}}}
