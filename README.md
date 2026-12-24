@@ -11,6 +11,13 @@ Use babashka for project automation.
 
 Use the `.pre-commit` framework for commit hooks.
 
+Add a `link-lint` task that uses the `lychee` command line tool to check
+links in documents.  Use the lychee task from hugoduncan/bb-task-lib on
+github, registered as `link-lint`.  `bb link-lint [path ...]`.  By default
+it checks relative links and heading anchors, but not web links.
+
+Add a `link-lint` gate for commits.
+
 ## Clojure Projects
 
 Prefer a `polylith` project layout,

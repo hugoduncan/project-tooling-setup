@@ -1,7 +1,14 @@
-{:tasks
+{:deps {io.github.hugoduncan/bb-task-lib
+        {:git/sha "838b205c754f967c495bcbcbe47aaff0a76adc0d"}}
+ :tasks
  {install-hooks
   {:doc  "Install the git commit hooks"
    :task (shell "pre-commit" "install")}
+
+  link-lint
+  {:doc      "Check links in documents with lychee, offline (defaults to .)"
+   :requires ([hugoduncan.bb-task-lib.lychee :as lychee])
+   :task     (lychee/run)}
 
   pre-commit
   {:doc  "Run the commit hooks on all tracked files"

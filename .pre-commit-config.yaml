@@ -7,3 +7,13 @@ repos:
       - id: check-yaml
       - id: end-of-file-fixer
       - id: trailing-whitespace
+  - repo: local
+    hooks:
+      # Check every document on every commit, as moving or deleting a file can
+      # break links in documents that are not part of the commit.
+      - id: link-lint
+        name: link-lint
+        entry: bb link-lint
+        language: system
+        pass_filenames: false
+        always_run: true
