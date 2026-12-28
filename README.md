@@ -18,6 +18,11 @@ it checks relative links and heading anchors, but not web links.
 
 Add a `link-lint` gate for commits.
 
+## Code Projects
+
+Use [act](skills/act/SKILL.md) to test GitHub Actions workflows locally
+as you develop them.
+
 ## Clojure Projects
 
 Prefer a `polylith` project layout,
