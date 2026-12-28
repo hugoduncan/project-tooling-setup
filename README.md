@@ -37,6 +37,25 @@ Add `code-lint` and `code-format` gates for commits.
 
 Most clojure projects are published on [clojars](https://clojars.org/).
 
+### API documentation for Clojure libraries
+
+In `bb.edn`, pin `io.github.hugoduncan/bb-task-lib` to a revision that
+includes the [api-docs task](https://github.com/hugoduncan/bb-task-lib#markdown-api-reference).
+Add this entry to the `:tasks` map:
+
+```clojure
+api-docs
+{:requires ([hugoduncan.bb-task-lib.api-docs :as api-docs])
+ :task     (api-docs/run)}
+```
+
+Run `bb api-docs` to generate `doc/API.md` from docstrings using Quickdoc
+and the Clojure CLI.  Commit the generated file and link to it from the
+library's README.
+
+Run `bb api-docs --check` in CI to fail the build if the reference is
+missing or out of date.  The check never writes to the file.
+
 ## Writing Projects
 
 Use `vale`.  Copy the selected vale rules into the project, as vale
