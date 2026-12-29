@@ -20,9 +20,25 @@ Add a `link-lint` gate for commits.
 
 ## Code Projects
 
-Use [act](skills/act/SKILL.md) to test GitHub Actions workflows locally
-as you develop them. Prefer `bb act` when the repository provides that task;
-otherwise run `act` directly.
+### GitHub Actions
+
+Use `bb act` to test GitHub Actions workflows locally as you develop them.
+Install [act](https://github.com/nektos/act) separately.  In `bb.edn`, pin
+`io.github.hugoduncan/bb-task-lib` to a revision that includes the
+[act task](https://github.com/hugoduncan/bb-task-lib#local-github-actions).
+Add this entry to the `:tasks` map:
+
+```clojure
+act
+{:doc      "Run GitHub Actions locally"
+ :requires ([hugoduncan.bb-task-lib.act :as act])
+ :task     (act/run)}
+```
+
+Run `bb act push -l` to list jobs for the `push` event without a container
+runtime.  With Docker or Podman running, use `bb act push -j <job-id>` to
+run a job and its dependencies.  See the [act skill](skills/act/SKILL.md)
+for runtime setup and how to run `act` directly in projects without the task.
 
 ## Clojure Projects
 
