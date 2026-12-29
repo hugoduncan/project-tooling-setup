@@ -21,7 +21,8 @@ Add a `link-lint` gate for commits.
 ## Code Projects
 
 Use [act](skills/act/SKILL.md) to test GitHub Actions workflows locally
-as you develop them.
+as you develop them. Prefer `bb act` when the repository provides that task;
+otherwise run `act` directly.
 
 ## Clojure Projects
 
