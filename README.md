@@ -42,6 +42,13 @@ Add `code-lint` and `code-format` gates for commits.
 
 Most clojure projects are published on [clojars](https://clojars.org/).
 
+### Releases for Clojure libraries
+
+Use the [shared Clojars release process](release/README.md) for source-only
+libraries. Configure the project, keep its CI checks, and use
+`clojure -T:build prepare` to make a local release commit. The manual
+GitHub Actions workflow defaults to preview and publishes only on request.
+
 ### API documentation for Clojure libraries
 
 In `bb.edn`, pin `io.github.hugoduncan/bb-task-lib` to a revision that

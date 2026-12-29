@@ -1,3 +1,5 @@
 /.cpcache/
 /.psi/metrics.edn
 /.psi/project.local.edn
+
+/release/.cpcache/

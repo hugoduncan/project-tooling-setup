@@ -10,6 +10,10 @@
    :requires ([hugoduncan.bb-task-lib.lychee :as lychee])
    :task     (lychee/run)}
 
+  test-release
+  {:doc  "Test reusable Clojars tooling in temporary repositories"
+   :task (shell {:dir "release"} "clojure -Srepro -M:test")}
+
   pre-commit
   {:doc  "Run the commit hooks on all tracked files"
    :task (shell "pre-commit" "run" "--all-files")}}}

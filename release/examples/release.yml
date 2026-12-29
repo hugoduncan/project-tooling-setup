@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Build and check without publication
+        type: boolean
+        default: true
+        required: true
+
+permissions: {}
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require default branch
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: test "$GITHUB_REF" = "refs/heads/$DEFAULT_BRANCH"
+
+  ci:
+    needs: guard
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: ci
+    permissions:
+      contents: write
+    uses: hugoduncan/project-tooling-setup/.github/workflows/clojars.yml@REPLACE_WITH_FULL_SHA
+    with:
+      dry-run: ${{ toJSON(inputs['dry-run']) != 'false' }}
+    secrets:
+      CLOJARS_USERNAME: ${{ toJSON(inputs['dry-run']) == 'false' && secrets.CLOJARS_USERNAME || '' }}
+      CLOJARS_PASSWORD: ${{ toJSON(inputs['dry-run']) == 'false' && secrets.CLOJARS_PASSWORD || '' }}
