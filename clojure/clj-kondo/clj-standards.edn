@@ -1,0 +1,80 @@
+{:linters
+ {:misplaced-docstring {:level :error}
+  :missing-docstring {:level :warning}
+  :docstring-blank {:level :error}
+  :docstring-no-summary {:level :warning}
+  :docstring-leading-trailing-whitespace {:level :warning}
+
+  :shadowed-var {:level :error}
+  :shadowed-fn-param {:level :error}
+  :redefined-var {:level :error}
+  :redundant-declare {:level :error}
+  :namespace-name-mismatch {:level :error}
+
+  :missing-test-assertion {:level :error}
+  :is-message-not-string {:level :error}
+
+  :discouraged-var
+  {clojure.test/use-fixtures
+   {:level :error
+    :message "Use a with-xxx macro for setup and teardown."}
+
+   clojure.core/defmulti
+   {:level :warning
+    :message "Prefer protocols to multimethods."}
+
+   clojure.core/requiring-resolve
+   {:level :warning
+    :message "Prefer explicit dependencies. Do not use dynamic resolution to hide cycles."}
+
+   clojure.core/lazy-seq
+   {:level :warning
+    :message "Avoid lazy sequences unless explicitly required."}
+
+   ;; Allow the transducer arities of these functions.
+   clojure.core/map
+   {:level :warning
+    :arities #{2 3 4 :varargs}
+    :message "Prefer the transducer arity of map."}
+
+   clojure.core/filter
+   {:level :warning
+    :arities #{2}
+    :message "Prefer the transducer arity of filter."}
+
+   clojure.core/remove
+   {:level :warning
+    :arities #{2}
+    :message "Prefer the transducer arity of remove."}
+
+   clojure.core/keep
+   {:level :warning
+    :arities #{2}
+    :message "Prefer the transducer arity of keep."}
+
+   clojure.core/take
+   {:level :warning
+    :arities #{2}
+    :message "Prefer the transducer arity of take."}}}
+
+ :ns-groups
+ [{:name clj-standards-tests
+   :filename-pattern "(?:^|.*[/\\\\])test[/\\\\].*"}]
+
+ :config-in-ns
+ {clj-standards-tests
+  {:linters
+   {:discouraged-java-method
+    {java.lang.Thread
+     {sleep
+      {:level :error
+       :message "Do not sleep in tests."}}}
+
+    :discouraged-var
+    {clojure.core/with-redefs
+     {:level :warning
+      :message "Prefer testing without mocks."}
+
+     clojure.repl/source
+     {:level :error
+      :message "Test behaviour instead of inspecting source forms."}}}}}}

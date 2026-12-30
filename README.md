@@ -59,6 +59,26 @@ Add `code-lint` and `code-format` gates for commits.
 
 Most clojure projects are published on [clojars](https://clojars.org/).
 
+### Shared clj-kondo standards
+
+Use `:config-paths` to keep shared rules separate from project rules.
+
+1. Copy the [shared clj-kondo rules](clojure/clj-kondo/clj-standards.edn)
+   to `.clj-kondo/clj-standards/config.edn`.
+2. In `.clj-kondo/config.edn`, add `"clj-standards"` to the `:config-paths`
+   vector.  Keep any existing paths and local rules.
+3. Commit both files.
+
+For example, this `.clj-kondo/config.edn` loads the shared rules and
+changes missing docstrings from warnings to errors:
+
+```clojure
+{:config-paths ["clj-standards"]
+ :linters {:missing-docstring {:level :error}}}
+```
+
+To use the shared rules without overrides, omit the `:linters` entry.
+
 ### Releases for Clojure libraries
 
 Use the [shared Clojars release process](release/README.md) for source-only
