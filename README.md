@@ -63,11 +63,12 @@ Most clojure projects are published on [clojars](https://clojars.org/).
 
 Use `:config-paths` to keep shared rules separate from project rules.
 
-1. Copy the [shared clj-kondo rules](clojure/clj-kondo/clj-standards.edn)
-   to `.clj-kondo/clj-standards/config.edn`.
+1. Copy the directory `clj-kondo/clj-standards` from the `clj-coding-standard`
+   repository to `.clj-kondo/clj-standards` in the project.  It contains the
+   rules and the hooks that some rules need.
 2. In `.clj-kondo/config.edn`, add `"clj-standards"` to the `:config-paths`
    vector.  Keep any existing paths and local rules.
-3. Commit both files.
+3. Commit the directory and the file.
 
 For example, this `.clj-kondo/config.edn` loads the shared rules and
 changes missing docstrings from warnings to errors:
